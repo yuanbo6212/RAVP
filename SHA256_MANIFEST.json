@@ -13,8 +13,13 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 611,
-      "sha256": "98a87f04a718226179895139dbc27d4ca304e7670d5a628978d91246b3aec96c"
+      "bytes": 401,
+      "sha256": "03ac86f748b8d45d32e072bb72d0a268660da6a5f3fcb5271d169d8ee2ea0405"
+    },
+    {
+      "path": "assets/ravp-overview.png",
+      "bytes": 375172,
+      "sha256": "fa256e7b3cdaa8ad5b74299cbfca3ea1f76ccaffe3c019f9723d41abf4f31f4f"
     },
     {
       "path": "examples/decision_value.py",
@@ -1873,8 +1878,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7196,
-      "sha256": "9a79d76686449de59a43fb1ca4a8809565e5691300136bacf16e2ef9fc58d3cb"
+      "bytes": 6803,
+      "sha256": "80b92ff272e11684d483c8ef88d030319130ffa5a63b372e6068e00dc0cd1033"
     },
     {
       "path": "simulation/audit_run.py",

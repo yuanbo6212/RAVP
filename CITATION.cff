@@ -1,19 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying manuscript and the repository revision you used."
+message: "Please cite the RAVP software and include the revision you used."
 title: "RAVP — The decision value of observations in deadline-constrained active UAV tracking"
 type: software
 repository-code: "https://github.com/yuanbo6212/RAVP"
 authors:
-  - family-names: Yuan
-    given-names: Bo
-  - family-names: Sun
-    given-names: Yaoru
-  - family-names: Xu
-    given-names: Chenglong
-  - family-names: Yang
-    given-names: Xun
-  - family-names: Yang
-    given-names: Xuejie
+  - name: "RAVP contributors"
 keywords:
   - UAV tracking
   - decision value

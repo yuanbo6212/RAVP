@@ -4,16 +4,23 @@
 
 **The decision value of observations in deadline-constrained active UAV tracking**
 
-Bo Yuan · Yaoru Sun · Chenglong Xu · Xun Yang · Xuejie Yang  
-Tongji University
-
-[Quick start](#quick-start) · [Method](#method) · [Reproduction guide](#reproduction-guide) · [Results](#results) · [Citation](#citation)
+[Method](#method) · [Quick start](#quick-start) · [Reproduction guide](#reproduction-guide) · [Results](#results) · [Citation](#citation)
 
 </div>
 
 When a target disappears behind a building, the camera may see a passing vehicle before it sees the target again. **When does that observation change where the UAV should fly?**
 
 Recoverability-Aware Viewpoint Planning (RAVP) couples the flight path used to gather evidence with the paths that can still reach a confirmation window. Each command takes time to arrive. The UAV continues along the shared approach until the new command takes effect.
+
+## Method
+
+[![RAVP plans a shared approach, checks which continuations cover each motion mode and activates a command using the observations received in flight.](assets/ravp-overview.png)](assets/ravp-overview.png)
+
+*Figure 3 from the manuscript. In layout 920100, observations identify mode 5 at 6.8 s. The UAV activates row 6 at 7.1 s and confirms the target at 10.0 s.*
+
+At a fixed submission time, the decision value is the difference between the best completion probability attainable with the observations and the best probability attainable with one fixed command. If an action is optimal for every observation group, the difference is zero.
+
+For a shared approach with one buffered command, the delay margin measures how much additional transport time still permits completion in every considered mode. The [fixed-library solver](simulation/experiments/run_delay_margin_v98.py) evaluates the two-mode case. The [online Gazebo planner](simulation/experiments/gazebo_online_windows_v93.py) groups predicted motions and selects a continuation from delivered RGB-D measurements.
 
 ## Quick start
 
@@ -53,24 +60,6 @@ python examples/delay_margin.py
 
 This case has two joint motions. Each vehicle direction identifies a different target route. The command can be submitted at 5.3 s, the first permitted time. The earlier evidence therefore buys 1.5 s of delivery time. In the six-mode example, either direction is compatible with all three target routes.
 
-## Method
-
-```mermaid
-flowchart LR
-    A["Shared approach"] --> B["Delivered observations"]
-    B --> C["Group compatible motions"]
-    C --> D{"One feasible continuation per group?"}
-    D -->|Yes| E["Submit and buffer"]
-    D -->|No| F["Wait if feasible or use fallback"]
-    F --> B
-    E --> G["Activate from the reached state"]
-    G --> H["Check confirmation deadlines"]
-```
-
-At a fixed submission time, the decision value is the difference between the best completion probability attainable with the observations and the best probability attainable with one fixed command. If an action is optimal for every observation group, the difference is zero.
-
-For a shared approach with one buffered command, the delay margin measures how much additional transport time still permits completion in every considered mode. The [fixed-library solver](simulation/experiments/run_delay_margin_v98.py) evaluates the two-mode case. The [online Gazebo planner](simulation/experiments/gazebo_online_windows_v93.py) groups predicted motions and selects a continuation from delivered RGB-D measurements.
-
 ## Reproduction guide
 
 | Question | Entry point | Environment |
@@ -107,17 +96,12 @@ In the separate public-map comparison, the online window planner and its fixed-c
 
 ## Citation
 
-If you use this implementation, please cite the manuscript and identify the repository revision. [Citation metadata](CITATION.cff) is available for reference managers.
+Please include the revision you used when citing the [RAVP implementation](CITATION.cff).
 
 ```bibtex
-@unpublished{yuan_ravp,
-  title  = {The decision value of observations in deadline-constrained active {UAV} tracking},
-  author = {Yuan, Bo and Sun, Yaoru and Xu, Chenglong and Yang, Xun and Yang, Xuejie},
-  note   = {Research manuscript},
-  url    = {https://github.com/yuanbo6212/RAVP}
+@misc{ravp,
+  title = {{RAVP}: The decision value of observations in deadline-constrained active {UAV} tracking},
+  howpublished = {GitHub repository},
+  url = {https://github.com/yuanbo6212/RAVP}
 }
 ```
-
-## Acknowledgments
-
-This research was sponsored by the China National Scientific Seafloor Observatory (2017-000030-73-01-002437).
